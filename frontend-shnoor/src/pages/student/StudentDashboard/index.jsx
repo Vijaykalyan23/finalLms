@@ -12,7 +12,7 @@ const StudentDashboard = () => {
   const [assignmentsCount, setAssignmentsCount] = useState(0);
 
   const [studentName, setStudentName] = useState("");
-  const [recommendedCourses, setRecommendedCourses] = useState([]); // NEW
+  const [recommendedCourses, setRecommendedCourses] = useState([]);
 
   const [gamification, setGamification] = useState({
     xp: 0,
@@ -100,7 +100,6 @@ const StudentDashboard = () => {
       lastCourse={lastCourse}
       assignmentsCount={assignmentsCount}
       studentName={studentName}
-
       gamification={gamification}
       recommendedCourses={recommendedCourses}
     />

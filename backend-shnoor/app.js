@@ -17,6 +17,8 @@ import http from "http";
 import { Server } from "socket.io";
 import chatRoutes from "./routes/chat.routes.js";
 import { initChatTables, serveFile } from "./controllers/chat.controller.js";
+import aiRoutes from "./routes/ai.routes.js";
+import { initAITables } from "./controllers/ai.controller.js";
 
 const app = express();
 const server = http.createServer(app);
@@ -59,6 +61,7 @@ app.use("/api/student", studentCoursesRoutes);
 app.use("/api/exams", examRoutes);
 app.use("/api/student/exams", studentExamRoutes);
 app.use("/api/chats", chatRoutes);
+app.use("/api/ai", aiRoutes);
 
 app.get("/", (req, res) => {
   res.send("API is running 🚀");
@@ -166,7 +169,8 @@ const PORT = process.env.PORT || 5000;
 pool.query("SELECT NOW()")
   .then(async () => {
     console.log("✅ Database connected successfully");
-    await initChatTables(); // Init Tables
+    await initChatTables(); // Init Chat Tables
+    await initAITables(); // Init AI Assistant Tables
 
     server.listen(PORT, () => {
       console.log(`✅ Server running on port ${PORT}`);
